@@ -1,0 +1,17 @@
+## Tabla de Direccionamiento IP (Matrícula: 20260505)
+
+**Estudiante:** Alizon Nova  
+**Matrícula:** 20260505  
+
+| Dispositivo | Interfaz / VLAN | Dirección IP | Máscara de Subred | Prefijo | Gateway / Siguiente Salto |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **SMC1** | Vlan2 (Servidores) | 5.5.74.129 | 255.255.255.128 | /25 | N/A (SVI) |
+| **SMC1** | Vlan3 | 5.5.74.1 | 255.255.255.128 | /25 | N/A (SVI) |
+| **SMC1** | Vlan4 | 5.5.75.1 | 255.255.255.224 | /27 | N/A (SVI) |
+| **SMC1** | Vlan5 | 5.5.75.65 | 255.255.255.224 | /27 | N/A (SVI) |
+| **SMC1** | Vlan6 (WIFI / Gestión) | 5.5.72.1 | 255.255.254.0 | /23 | N/A (SVI) |
+| **SMC1** | GigabitEthernet1/1/1 | 5.5.75.98 | 255.255.255.252 | /30 | 5.5.75.97 |
+| **WLC** | Management / WIFI | 5.5.72.2 | 255.255.254.0 | /23 | 5.5.72.1 |
+| **R3-DHCP** | Enlace hacia SMC1 | 5.5.75.97 | 255.255.255.252 | /30 | 5.5.75.98 |
+| **Servidores** | VLAN 2 (`5.5.74.128/25`) | 5.5.74.131 | 255.255.255.128 | /25 | 5.5.74.129 |
+| **Clientes WIFI** | VLAN 6 (`5.5.72.0/23`) | DHCP (`5.5.72.x`) | 255.255.254.0 | /23 | 5.5.72.1 |
