@@ -1,0 +1,28 @@
+enable
+configure terminal
+hostname SW4
+banner motd # Acceso no autorizado prohibido - Matricula 20260505 #
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+vlan 998
+ name No_Usados
+exit
+interface g0/1
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 6,7
+ switchport nonegotiate
+ no shutdown
+interface range f0/2-3, g0/2
+ switchport mode access
+ switchport access vlan 6
+ spanning-tree portfast
+ no shutdown
+interface range f0/1, f0/4-24
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+end
+write memory

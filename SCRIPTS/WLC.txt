@@ -1,0 +1,69 @@
+! =========================================================
+
+! DISPOSITIVO: WLC (Wireless LAN Controller)
+
+! ESTUDIANTE: Alizon Nova | MATRICULA: 20260505
+
+! =========================================================
+
+
+
+! 1. ACCESO Y CONFIGURACION INICIAL
+
+! - URL de acceso: https://5.5.72.2
+
+! - Usuario: admin
+
+! - Contrasena: Cisco123
+
+! - Red WIFI: 5.5.72.0/23 (Mascara: 255.255.254.0)
+
+! - Gateway: 5.5.72.1
+
+
+
+! 2. INTERFACES, WLANS Y SEGURIDAD
+
+! - Interfaz asignada: VLAN 6 (5.5.72.0/23)
+
+! - WLANs creadas y habilitadas (Status: Enabled):
+
+!     * Campus
+
+!     * Corporativos
+
+!     * Biblioteca
+
+! - Seguridad Layer 2:
+
+!     * Policy: WPA2
+
+!     * Encryption: AES
+
+!     * Authentication / Key Management: PSK (Pre-Shared Key)
+
+!     * Clave PSK: Cisco123
+
+
+
+! 3. AP GROUPS Y ACCESS POINTS
+
+! - AP Groups configurados y mapeados a sus respectivas WLANs/Interfaces
+
+! - Access Points asociados y verificados en All APs:
+
+!     * AP-BIBLIOTECA
+
+!     * AP-LOBBY
+
+
+
+! 4. VERIFICACION DE CLIENTES Y GUARDADO
+
+! - Laptops conectadas (Campus, Corporativos, Biblioteca) con WPA2-PSK (Cisco123)
+
+! - Asignacion de direccionamiento IP dinamico por DHCP en el rango 5.5.72.x
+
+! - Pruebas de conectividad (ping) exitosas hacia Gateway (5.5.72.1)
+
+! - Configuracion guardada en el WLC (Save Configuration) y en Packet Tracer (.pkt)

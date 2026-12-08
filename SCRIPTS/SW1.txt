@@ -1,0 +1,56 @@
+enable
+configure terminal
+hostname SW1
+banner motd # Acceso no autorizado prohibido - Matricula 2026-0505 #
+vlan 300
+ name Docentes_Estudiantes
+vlan 500
+ name Academicos
+vlan 999
+ name Admin_Nativa
+vlan 998
+ name No_Usados
+exit
+interface range f0/23-24
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ switchport nonegotiate
+ channel-group 1 mode active
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ switchport nonegotiate
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface g0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ switchport nonegotiate
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface range f0/9, f0/17
+ switchport mode access
+ switchport access vlan 500
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ip dhcp snooping limit rate 10
+interface range f0/1-8, f0/10-16, f0/18-22, g0/2
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+exit
+ip dhcp snooping
+ip dhcp snooping vlan 300,500
+no ip dhcp snooping information option
+ip arp inspection vlan 300,500
+end
+write memory
