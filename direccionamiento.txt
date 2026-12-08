@@ -1,17 +1,175 @@
-## Tabla de Direccionamiento IP (Matrícula: 20260505)
+================================================================================
 
-**Estudiante:** Alizon Nova  
-**Matrícula:** 20260505  
+TABLA DE DIRECCIONAMIENTO IP - PROYECTO FINAL FE (TI-202)
 
-| Dispositivo | Interfaz / VLAN | Dirección IP | Máscara de Subred | Prefijo | Gateway / Siguiente Salto |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **SMC1** | Vlan2 (Servidores) | 5.5.74.129 | 255.255.255.128 | /25 | N/A (SVI) |
-| **SMC1** | Vlan3 | 5.5.74.1 | 255.255.255.128 | /25 | N/A (SVI) |
-| **SMC1** | Vlan4 | 5.5.75.1 | 255.255.255.224 | /27 | N/A (SVI) |
-| **SMC1** | Vlan5 | 5.5.75.65 | 255.255.255.224 | /27 | N/A (SVI) |
-| **SMC1** | Vlan6 (WIFI / Gestión) | 5.5.72.1 | 255.255.254.0 | /23 | N/A (SVI) |
-| **SMC1** | GigabitEthernet1/1/1 | 5.5.75.98 | 255.255.255.252 | /30 | 5.5.75.97 |
-| **WLC** | Management / WIFI | 5.5.72.2 | 255.255.254.0 | /23 | 5.5.72.1 |
-| **R3-DHCP** | Enlace hacia SMC1 | 5.5.75.97 | 255.255.255.252 | /30 | 5.5.75.98 |
-| **Servidores** | VLAN 2 (`5.5.74.128/25`) | 5.5.74.131 | 255.255.255.128 | /25 | 5.5.74.129 |
-| **Clientes WIFI** | VLAN 6 (`5.5.72.0/23`) | DHCP (`5.5.72.x`) | 255.255.254.0 | /23 | 5.5.72.1 |
+Matrícula: 2026-0505 -> Sustitución de X.X = 5.5
+
+================================================================================
+
+
+
+--------------------------------------------------------------------------------
+
+1. RESUMEN DE SUBREDES Y VLANS
+
+--------------------------------------------------------------------------------
+
+[SWITCH MULTICAPA SMC1 / SWM1]
+
+- VLAN 2 (Servidores)           : 5.5.74.128 /25  (255.255.255.128) | Rango: 5.5.74.129 - 5.5.74.254
+
+- VLAN 3 (Empleados)            : 5.5.74.0 /25    (255.255.255.128) | Rango: 5.5.74.1 - 5.5.74.126
+
+- VLAN 4 (Finanzas)             : 5.5.75.0 /27    (255.255.255.224) | Rango: 5.5.75.1 - 5.5.75.30
+
+- VLAN 5 (TI)                   : 5.5.75.64 /27   (255.255.255.224) | Rango: 5.5.75.65 - 5.5.75.94
+
+- VLAN 6 (WIFI)                 : 5.5.72.0 /23    (255.255.254.0)   | Rango: 5.5.72.1 - 5.5.73.254
+
+- VLAN 7 (Nativa)               : Sin direccionamiento IP (No utilizado)
+
+
+
+[ROUTER R3-DHCP / R1 / R2]
+
+- VLAN 500 (Academicos)         : 5.5.75.32 /27   (255.255.255.224) | Rango: 5.5.75.33 - 5.5.75.62
+
+- VLAN 300 (Docentes/Estud.)    : 5.5.64.0 /21    (255.255.248.0)   | Rango: 5.5.64.1 - 5.5.71.254
+
+- VLAN 999 (Admin/Nativa)       : 5.5.75.112 /28  (255.255.255.240) | Rango: 5.5.75.113 - 5.5.75.126 *(Subred asignada para gestión)*
+
+
+
+[ENLACES WAN / PUNTO A PUNTO]
+
+- P2P R3-DHCP <=> SMC1          : 5.5.75.96 /30   (255.255.255.252) | Rango: 5.5.75.97 - 5.5.75.98
+
+- P2P R3-DHCP <=> R1            : 5.5.75.100 /30  (255.255.255.252) | Rango: 5.5.75.101 - 5.5.75.102
+
+- P2P R3-DHCP <=> R2            : 5.5.75.104 /30  (255.255.255.252) | Rango: 5.5.75.105 - 5.5.75.106
+
+- WAN R3-DHCP <=> ISP           : 209.165.200.224 /29 (255.255.255.248) | Rango: 209.165.200.225 - 209.165.200.230
+
+- Red Pública Google            : 8.8.8.0 /24     (255.255.255.0)   | Rango: 8.8.8.1 - 8.8.8.254
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+2. DIRECCIONAMIENTO POR DISPOSITIVO
+
+--------------------------------------------------------------------------------
+
+
+
+=== ROUTER R3-DHCP (2911) ===
+
+- Gig0/0/0 (Hacia R1)           : 5.5.75.101        | Máscara: 255.255.255.252
+
+- Gig0/1/0 (Hacia R2)           : 5.5.75.105        | Máscara: 255.255.255.252
+
+- Gig0/2/0 (Hacia SMC1)         : 5.5.75.97         | Máscara: 255.255.255.252
+
+- Gig0/3/0 (Hacia ISP)          : 209.165.200.225   | Máscara: 255.255.255.248
+
+
+
+=== ROUTER ISP (2911) ===
+
+- Gig0/0/0 (Hacia R3-DHCP)      : 209.165.200.226   | Máscara: 255.255.255.248
+
+- Gig0/0 (Hacia Server Google)  : 8.8.8.1           | Máscara: 255.255.255.0
+
+
+
+=== ROUTER R1 (2911) - Router Standby HSRP ===
+
+- Gig0/0/0 (Hacia R3-DHCP)      : 5.5.75.102        | Máscara: 255.255.255.252
+
+- Gig0/0.300 (VLAN 300 - 2da IP): 5.5.64.2          | Máscara: 255.255.248.0   | VIP HSRP: 5.5.64.1
+
+- Gig0/0.500 (VLAN 500 - 2da IP): 5.5.75.34         | Máscara: 255.255.255.224 | VIP HSRP: 5.5.75.33
+
+- Gig0/0.999 (VLAN 999 - 2da IP): 5.5.75.114        | Máscara: 255.255.255.240 | VIP HSRP: 5.5.75.113
+
+
+
+=== ROUTER R2 (2911) - Router Activo HSRP ===
+
+- Gig0/1/0 (Hacia R3-DHCP)      : 5.5.75.106        | Máscara: 255.255.255.252
+
+- Gig0/1.300 (VLAN 300 - 3ra IP): 5.5.64.3          | Máscara: 255.255.248.0   | VIP HSRP: 5.5.64.1
+
+- Gig0/1.500 (VLAN 500 - 3ra IP): 5.5.75.35         | Máscara: 255.255.255.224 | VIP HSRP: 5.5.75.33
+
+- Gig0/1.999 (VLAN 999 - 3ra IP): 5.5.75.115        | Máscara: 255.255.255.240 | VIP HSRP: 5.5.75.113
+
+
+
+=== SWITCH MULTICAPA SMC1 / SWM1 (3650) ===
+
+- Gig1/1/1 (Puerto Enrutado R3) : 5.5.75.98         | Máscara: 255.255.255.252
+
+- Interface Vlan 2 (Servidores) : 5.5.74.129        | Máscara: 255.255.255.128 (Gateway)
+
+- Interface Vlan 3 (Empleados)  : 5.5.74.1          | Máscara: 255.255.255.128 (Gateway)
+
+- Interface Vlan 4 (Finanzas)   : 5.5.75.1          | Máscara: 255.255.255.224 (Gateway)
+
+- Interface Vlan 5 (TI)         : 5.5.75.65         | Máscara: 255.255.255.224 (Gateway)
+
+- Interface Vlan 6 (WIFI)       : 5.5.72.1          | Máscara: 255.255.254.0   (Gateway)
+
+
+
+=== SWITCHES CAPA 2 (GESTIÓN) ===
+
+- SW1 (2960 - VLAN 999)         : 5.5.75.116        | Máscara: 255.255.255.240 | GW: 5.5.75.113
+
+- SW2 (2960 - VLAN 999)         : 5.5.75.117        | Máscara: 255.255.255.240 | GW: 5.5.75.113
+
+- SW3 (2960 - VLAN 5 TI)        : 5.5.75.66         | Máscara: 255.255.255.224 | GW: 5.5.75.65
+
+- SW4 (2960 - VLAN 6 WIFI)      : 5.5.72.2          | Máscara: 255.255.254.0   | GW: 5.5.72.1
+
+
+
+=== SERVIDORES ESTÁTICOS ===
+
+- Server-PT Google              : 8.8.8.8           | Máscara: 255.255.255.0   | GW: 8.8.8.1
+
+- Server-PT MAIL (VLAN 2)       : 5.5.74.130        | Máscara: 255.255.255.128 | GW: 5.5.74.129
+
+- Server-PT DNS-WEB-INT (VLAN 2): 5.5.74.131        | Máscara: 255.255.255.128 | GW: 5.5.74.129
+
+- Server-PT FTP (VLAN 2)        : 5.5.74.132        | Máscara: 255.255.255.128 | GW: 5.5.74.129
+
+
+
+=== EQUIPO INALÁMBRICO CENTRAL ===
+
+- WLC-3504 (VLAN 6 WIFI)        : 5.5.72.10         | Máscara: 255.255.254.0   | GW: 5.5.72.1
+
+
+
+=== DISPOSITIVOS FINALES (POR DHCP DESDE R3-DHCP) ===
+
+- PC-PT Academico (VLAN 500)    : DHCP (Rango: 5.5.75.36 - 5.5.75.62)   | GW: 5.5.75.33 | DNS: 5.5.74.131
+
+- PC-PT Docente (VLAN 300)      : DHCP (Rango: 5.5.64.4 - 5.5.71.254)   | GW: 5.5.64.1  | DNS: 5.5.74.131
+
+- PCs Empleados 1, 2, 3 (VLAN 3): DHCP (Rango: 5.5.74.2 - 5.5.74.126)   | GW: 5.5.74.1  | DNS: 5.5.74.131
+
+- PC Finanzas (VLAN 4)          : DHCP (Rango: 5.5.75.2 - 5.5.75.30)    | GW: 5.5.75.1  | DNS: 5.5.74.131
+
+- PC Admin TI (VLAN 5)          : DHCP (Rango: 5.5.75.67 - 5.5.75.94)   | GW: 5.5.75.65 | DNS: 5.5.74.131
+
+- AP-BIBLIOTECA (VLAN 6)        : DHCP (Rango: 5.5.72.11 - 5.5.73.254)  | GW: 5.5.72.1  | WLC: 5.5.72.10
+
+- AP-LOBBY (VLAN 6)             : DHCP (Rango: 5.5.72.11 - 5.5.73.254)  | GW: 5.5.72.1  | WLC: 5.5.72.10
+
+- Laptops WiFi (VLAN 6)         : DHCP (Rango: 5.5.72.11 - 5.5.73.254)  | GW: 5.5.72.1  | DNS: 5.5.74.131
+
+================================================================================
